@@ -21,7 +21,8 @@ class KisiConnector:
 
         response = requests.get(
             url,
-            headers=self.get_headers()
+            headers=self.get_headers(),
+            timeout=30
         )
 
         response.raise_for_status()
@@ -31,5 +32,4 @@ class KisiConnector:
 
 if __name__ == "__main__":
     connector = KisiConnector()
-
     print("Kisi connector initialized successfully.")
